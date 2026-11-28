@@ -22,6 +22,7 @@ const common = {
   rules: {
     'oxc-config/no-single-line-jsdoc': ['error'],
     'oxc-config/no-multiline-nested-call': ['error'],
+    'oxc-config/no-parenthesized-method-receiver': ['error'],
 
     // Best practices
     'array-callback-return': ['warn'],
