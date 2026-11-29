@@ -41,6 +41,7 @@ const common = {
     curly: ['error'],
     eqeqeq: ['error'],
     radix: ['warn'],
+    'max-statements': ['error', {max: 20}],
 
     // ECMAScript
     'no-var': ['error'],
