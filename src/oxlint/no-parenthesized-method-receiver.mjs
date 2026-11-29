@@ -2,27 +2,31 @@ export default {
   create(context) {
     const {sourceCode} = context;
 
-    return {
-      CallExpression(node) {
-        let callee = node.callee;
+    function checkReceiver(node) {
+      let receiver = node.callee;
 
-        while (
-          callee.type === 'TSNonNullExpression' ||
-          callee.type === 'TSInstantiationExpression'
+      while (true) {
+        if (
+          receiver.type === 'ChainExpression' ||
+          receiver.type === 'TSNonNullExpression' ||
+          receiver.type === 'TSInstantiationExpression'
         ) {
-          callee = callee.expression;
+          receiver = receiver.expression;
+          continue;
         }
 
-        if (callee.type !== 'MemberExpression') {
+        if (receiver.type !== 'MemberExpression') {
           return;
         }
+
+        receiver = receiver.object;
 
         // The ESTree expression range excludes grouping parentheses.
-        const opening = sourceCode.getTokenBefore(callee.object);
-        const closing = sourceCode.getTokenAfter(callee.object);
+        const opening = sourceCode.getTokenBefore(receiver);
+        const closing = sourceCode.getTokenAfter(receiver);
 
         if (opening?.value !== '(' || closing?.value !== ')') {
-          return;
+          continue;
         }
 
         context.report({
@@ -30,7 +34,13 @@ export default {
           message:
             'Remove redundant parentheses or extract the method receiver into a variable.',
         });
-      },
+        return;
+      }
+    }
+
+    return {
+      CallExpression: checkReceiver,
+      NewExpression: checkReceiver,
     };
   },
 };
