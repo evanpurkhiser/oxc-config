@@ -26,6 +26,7 @@ const common = {
     // Best practices
     'array-callback-return': ['warn'],
     'consistent-return': ['warn'],
+    'max-depth': ['error', {max: 3}],
     'no-caller': ['warn'],
     'no-else-return': ['error', {allowElseIf: false}],
     'no-extra-label': ['error'],
