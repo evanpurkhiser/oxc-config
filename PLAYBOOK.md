@@ -1,7 +1,8 @@
 # Shared Oxc rule rollout
 
-Use this playbook when a shared rule is added, removed, or changed.
-Carry the published version through every personal repo
+Start a shared rule rollout only when Evan explicitly requests it.
+For an added, removed, or changed rule,
+carry the published version through every personal repo
 that consumes the config, including repos that only need a dependency update.
 
 ## Check the impact and publish
