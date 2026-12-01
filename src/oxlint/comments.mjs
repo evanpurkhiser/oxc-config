@@ -24,7 +24,7 @@ function expandStandaloneComment(comment, sourceCode) {
 
 const comments = {
   rules: {
-    'multiline-jsdoc': {
+    'no-single-line-jsdoc': {
       meta: {fixable: 'code'},
       create(context) {
         const {sourceCode} = context;
