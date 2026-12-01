@@ -6,9 +6,6 @@
 These are my Oxc linting and formatting configurations
 that I use across my various personal projects.
 
-For an explicitly requested rollout,
-see the [rule rollout playbook](PLAYBOOK.md).
-
 ```bash
 npm install -D oxlint oxfmt @evanpurkhiser/oxc-config
 ```
