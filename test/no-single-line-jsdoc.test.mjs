@@ -2,15 +2,14 @@ import {RuleTester} from 'oxlint/plugins-dev';
 
 import {describe, it} from 'node:test';
 
-import comments from '../src/oxlint/comments.mjs';
+import noSingleLineJsdoc from '../src/oxlint/no-single-line-jsdoc.mjs';
 
 RuleTester.describe = describe;
 RuleTester.it = it;
 
-const ruleName = 'no-single-line-jsdoc';
 const tester = new RuleTester({languageOptions: {parserOptions: {lang: 'ts'}}});
 
-tester.run(ruleName, comments.rules[ruleName], {
+tester.run('no-single-line-jsdoc', noSingleLineJsdoc, {
   valid: [
     '/**\n *\n */',
     '/**\r\n * Describes the value.\r\n * @type {number}\r\n */\r\nconst value = 1;',
