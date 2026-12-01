@@ -20,7 +20,7 @@ const common = {
   ],
 
   rules: {
-    'oxc-config/multiline-jsdoc': ['error'],
+    'oxc-config/no-single-line-jsdoc': ['error'],
     'oxc-config/no-multiline-nested-call': ['error'],
 
     // Best practices

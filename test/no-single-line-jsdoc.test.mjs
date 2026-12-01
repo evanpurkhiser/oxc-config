@@ -7,7 +7,7 @@ import comments from '../src/oxlint/comments.mjs';
 RuleTester.describe = describe;
 RuleTester.it = it;
 
-const ruleName = 'multiline-jsdoc';
+const ruleName = 'no-single-line-jsdoc';
 const tester = new RuleTester({languageOptions: {parserOptions: {lang: 'ts'}}});
 
 tester.run(ruleName, comments.rules[ruleName], {
