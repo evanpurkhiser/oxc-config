@@ -43,6 +43,8 @@ const common = {
     curly: ['error'],
     eqeqeq: ['error'],
     radix: ['warn'],
+    complexity: ['error', {max: 15}],
+    'max-statements': ['error', {max: 25}],
 
     // ECMAScript
     'no-var': ['error'],
