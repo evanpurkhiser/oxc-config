@@ -30,6 +30,7 @@ const common = {
     'no-extra-label': ['error'],
     'no-implied-eval': ['error'],
     'no-lone-blocks': ['error'],
+    'no-lonely-if': ['error'],
     'no-self-compare': ['error'],
     'no-sequences': ['error'],
     'no-useless-call': ['warn'],
