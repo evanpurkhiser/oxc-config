@@ -7,7 +7,7 @@ import plugin from '../src/oxlint/plugin.mjs';
 RuleTester.describe = describe;
 RuleTester.it = it;
 
-const ruleName = 'no-parenthesized-method-receiver';
+const ruleName = 'no-parenthesized-member-receiver';
 const tester = new RuleTester({languageOptions: {parserOptions: {lang: 'ts'}}});
 
 tester.run(ruleName, plugin.rules[ruleName], {
@@ -16,14 +16,23 @@ tester.run(ruleName, plugin.rules[ruleName], {
     'getItems().map(fn);',
     'obj?.method?.();',
     '(obj.method)();',
-    '(input ?? []).length;',
-    '(input ?? []).nested.length;',
+    '(obj.property);',
+    'obj.nested.property;',
+    'obj?.nested?.[key];',
+    'use((obj.property));',
     'obj.nested.method();',
     'new namespace.nested.Constructor();',
     'new (input ?? Fallback)();',
     'use(obj.method());',
   ],
   invalid: [
+    '(whatever).anything;',
+    '(input ?? []).length;',
+    '(input ?? []).nested.length;',
+    '(obj)[key];',
+    '(obj)?.property;',
+    '(obj)?.[key];',
+    '(obj).property = value;',
     '(obj).method();',
     '(ready ? items : []).map(fn);',
     '((input ?? [])).map(fn);',
