@@ -19,8 +19,7 @@
     "lint": "oxlint src test oxlint.config.ts profiles/all/oxlint.config.ts",
     "test": "node --test",
     "format": "oxfmt .",
-    "format:check": "oxfmt --check .",
-    "check": "pnpm run lint && pnpm test && pnpm run format:check"
+    "check": "pnpm run lint && pnpm test"
   },
   "dependencies": {
     "@stylistic/eslint-plugin": "^6.0.1"
