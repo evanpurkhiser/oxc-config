@@ -16,10 +16,8 @@
     "./oxfmt": "./src/oxfmt.mjs"
   },
   "scripts": {
-    "lint": "oxlint src test oxlint.config.ts profiles/all/oxlint.config.ts",
     "test": "node --test",
-    "format": "oxfmt .",
-    "check": "pnpm run lint && pnpm test"
+    "format": "oxfmt ."
   },
   "dependencies": {
     "@stylistic/eslint-plugin": "^6.0.1"

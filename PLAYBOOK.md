@@ -7,7 +7,7 @@ that consumes the config, including repos that only need a dependency update.
 
 ## Check the impact and publish
 
-1. Run `pnpm check` on the config change.
+1. Run `prek run --all-files` and `pnpm test` on the config change.
    Add focused rule tests for custom behavior or autofixes.
    For a new or stricter rule,
    scan the relevant tracked TypeScript files in personal repos
