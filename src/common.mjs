@@ -1,5 +1,46 @@
 import {fileURLToPath} from 'node:url';
 
+const typeDeclaration = {
+  selector: [
+    'TSInterfaceDeclaration',
+    'TSTypeAliasDeclaration',
+    'ExportNamedDeclaration[declaration.type="TSInterfaceDeclaration"]',
+    'ExportNamedDeclaration[declaration.type="TSTypeAliasDeclaration"]',
+    'ExportDefaultDeclaration[declaration.type="TSInterfaceDeclaration"]',
+  ].join(', '),
+};
+
+const multilineTypeDeclaration = {...typeDeclaration, lineMode: 'multiline'};
+
+const moduleDeclarationTypes = [
+  'VariableDeclaration',
+  'FunctionDeclaration',
+  'ClassDeclaration',
+  'TSDeclareFunction',
+  'TSEnumDeclaration',
+  'TSInterfaceDeclaration',
+  'TSModuleDeclaration',
+  'TSTypeAliasDeclaration',
+];
+
+const multilineModuleDeclaration = {
+  selector: [
+    `Program > :matches(${moduleDeclarationTypes.join(', ')})`,
+    `Program > :matches(ExportNamedDeclaration, ExportDefaultDeclaration)[declaration.type=/^(${moduleDeclarationTypes.join('|')})$/]`,
+  ].join(', '),
+  lineMode: 'multiline',
+};
+
+const functionSignature = {
+  selector:
+    'TSDeclareFunction, ExportNamedDeclaration[declaration.type="TSDeclareFunction"]',
+};
+
+const functionImplementation = {
+  selector:
+    'FunctionDeclaration, ExportNamedDeclaration[declaration.type="FunctionDeclaration"]',
+};
+
 const common = {
   plugins: [
     'eslint',
@@ -17,12 +58,31 @@ const common = {
       name: 'oxc-config',
       specifier: fileURLToPath(new URL('./oxlint/plugin.mjs', import.meta.url)),
     },
+    {
+      name: '@stylistic',
+      specifier: fileURLToPath(import.meta.resolve('@stylistic/eslint-plugin')),
+    },
   ],
 
   rules: {
     'oxc-config/no-single-line-jsdoc': ['error'],
     'oxc-config/no-multiline-nested-call': ['error'],
     'oxc-config/no-parenthesized-member-receiver': ['error'],
+    '@stylistic/padding-line-between-statements': [
+      'error',
+      {blankLine: 'always', prev: 'import', next: '*'},
+      {blankLine: 'any', prev: 'import', next: 'import'},
+      {blankLine: 'always', prev: multilineTypeDeclaration, next: typeDeclaration},
+      {blankLine: 'always', prev: typeDeclaration, next: multilineTypeDeclaration},
+      {blankLine: 'always', prev: multilineModuleDeclaration, next: '*'},
+      {blankLine: 'always', prev: '*', next: multilineModuleDeclaration},
+      {
+        blankLine: 'any',
+        prev: functionSignature,
+        next: [functionSignature, functionImplementation],
+      },
+    ],
+    '@stylistic/spaced-comment': ['error', 'always'],
 
     // Best practices
     'array-callback-return': ['warn'],
