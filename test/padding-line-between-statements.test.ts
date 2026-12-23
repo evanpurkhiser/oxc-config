@@ -3,7 +3,7 @@ import {RuleTester} from 'oxlint/plugins-dev';
 
 import {describe, it} from 'node:test';
 
-import {common} from '../src/common.mjs';
+import {common} from '../src/common.ts';
 
 RuleTester.describe = describe;
 RuleTester.it = it;
@@ -20,6 +20,7 @@ const groups = [
   ['export const status = 200;'],
 ];
 
+// @ts-expect-error Stylistic declares ESLint rules, which Oxlint accepts through its compatibility layer.
 tester.run(rule, stylistic.rules[rule], {
   valid: [
     'type Id = string;\ninterface Marker {}',

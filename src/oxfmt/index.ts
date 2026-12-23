@@ -1,3 +1,5 @@
+import type {FormatConfig} from 'oxfmt';
+
 const oxfmt = {
   bracketSpacing: false,
   printWidth: 90,
@@ -28,6 +30,6 @@ const oxfmt = {
       'unknown',
     ],
   },
-};
+} satisfies FormatConfig;
 
 export {oxfmt};

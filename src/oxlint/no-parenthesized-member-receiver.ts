@@ -1,4 +1,6 @@
-export default {
+import type {Rule} from '@oxlint/plugins';
+
+const noParenthesizedMemberReceiver: Rule = {
   create(context) {
     const {sourceCode} = context;
 
@@ -21,3 +23,5 @@ export default {
     };
   },
 };
+
+export default noParenthesizedMemberReceiver;

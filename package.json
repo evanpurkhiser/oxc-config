@@ -6,26 +6,33 @@
   "license": "MIT",
   "author": "Evan Purkhiser <oxc-config.js@evanpurkhiser.com>",
   "repository": "https://github.com/evanpurkhiser/oxc-config",
+  "files": [
+    "dist"
+  ],
   "type": "module",
-  "main": "src/oxlint.mjs",
+  "main": "dist/oxlint.js",
   "exports": {
-    ".": "./src/oxlint.mjs",
-    "./oxlint": "./src/oxlint.mjs",
-    "./common": "./src/common.mjs",
-    "./react": "./src/react.mjs",
-    "./oxfmt": "./src/oxfmt.mjs"
+    ".": "./dist/oxlint.js",
+    "./oxlint": "./dist/oxlint.js",
+    "./common": "./dist/common.js",
+    "./react": "./dist/react.js",
+    "./oxfmt": "./dist/oxfmt.js"
   },
   "scripts": {
     "lint": "oxlint src test oxlint.config.ts profiles/all/oxlint.config.ts",
-    "test": "node --test",
+    "test": "tsc --noEmit && node --test",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
-    "check": "pnpm run lint && pnpm test && pnpm run format:check"
+    "check": "pnpm run lint && pnpm test && pnpm run format:check",
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm run build"
   },
   "dependencies": {
     "@stylistic/eslint-plugin": "^6.0.1"
   },
   "devDependencies": {
+    "@oxlint/plugins": "1.62.0",
+    "@types/node": "^24.19.5",
     "oxfmt": "^0.41.0",
     "oxlint": "^1.56.0",
     "typescript": "^5.9.2"

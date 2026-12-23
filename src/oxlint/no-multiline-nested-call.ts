@@ -1,4 +1,6 @@
-export default {
+import type {Rule} from '@oxlint/plugins';
+
+const noMultilineNestedCall: Rule = {
   meta: {
     messages: {
       extractCall: 'Assign the multiline call result to a variable before passing it.',
@@ -27,3 +29,5 @@ export default {
     };
   },
 };
+
+export default noMultilineNestedCall;
