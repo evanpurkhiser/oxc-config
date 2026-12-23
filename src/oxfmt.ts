@@ -1,1 +1,1 @@
-export {oxfmt} from './oxfmt/index.ts';
+export {oxfmt, type CustomizationOptions} from './oxfmt/index.ts';

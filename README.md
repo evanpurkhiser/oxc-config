@@ -47,6 +47,19 @@ import {oxfmt} from '@evanpurkhiser/oxc-config/oxfmt';
 export default defineConfig(oxfmt);
 ```
 
+Use `oxfmt.customize` to group additional imports with the default `src`
+and `app` imports.
+Each call returns a fresh config.
+
+```ts
+export default defineConfig({
+  ...oxfmt.customize({
+    sortImports: {projectInternal: ['@places/**']},
+  }),
+  ignorePatterns: ['src/generated.js'],
+});
+```
+
 This package exposes two primary modules:
 
 - `@evanpurkhiser/oxc-config/oxlint`
