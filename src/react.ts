@@ -1,3 +1,5 @@
+import type {OxlintConfig} from 'oxlint';
+
 const react = {
   env: {
     browser: true,
@@ -20,6 +22,6 @@ const react = {
     'react/jsx-fragments': ['warn'],
     'react/forward-ref-uses-ref': ['warn'],
   },
-};
+} satisfies OxlintConfig;
 
 export {react};

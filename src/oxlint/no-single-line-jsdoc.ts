@@ -1,6 +1,8 @@
+import type {Comment, Rule, SourceCode} from '@oxlint/plugins';
+
 const lineBreak = /\r\n|[\r\n\u2028\u2029]/;
 
-function expandStandaloneComment(comment, sourceCode) {
+function expandStandaloneComment(comment: Comment, sourceCode: SourceCode) {
   const {start, end} = comment.loc;
   const line = sourceCode.lines[start.line - 1];
   const indentation = line.slice(0, start.column);
@@ -22,7 +24,7 @@ function expandStandaloneComment(comment, sourceCode) {
   return ['/**', `${indentation} ${body}`, `${indentation} */`].join(newline);
 }
 
-const noSingleLineJsdoc = {
+const noSingleLineJsdoc: Rule = {
   meta: {fixable: 'code'},
   create(context) {
     const {sourceCode} = context;
@@ -36,7 +38,7 @@ const noSingleLineJsdoc = {
 
           const lines = comment.value.split(lineBreak);
           const hasOwnDelimiterLines =
-            lines.length >= 3 && lines[0].trim() === '*' && lines.at(-1).trim() === '';
+            lines.length >= 3 && lines[0].trim() === '*' && lines.at(-1)?.trim() === '';
 
           if (
             hasOwnDelimiterLines &&

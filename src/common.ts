@@ -1,3 +1,6 @@
+import type {OxlintConfig} from 'oxlint';
+
+import {extname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const typeDeclaration = {
@@ -56,7 +59,11 @@ const common = {
   jsPlugins: [
     {
       name: 'oxc-config',
-      specifier: fileURLToPath(new URL('./oxlint/plugin.mjs', import.meta.url)),
+      specifier: join(
+        import.meta.dirname,
+        'oxlint',
+        `plugin${extname(import.meta.filename)}`,
+      ),
     },
     {
       name: '@stylistic',
@@ -193,6 +200,6 @@ const common = {
     'node/no-new-require': ['error'],
     'node/no-path-concat': ['error'],
   },
-};
+} satisfies OxlintConfig;
 
 export {common};

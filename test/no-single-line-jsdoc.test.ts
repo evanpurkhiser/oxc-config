@@ -2,7 +2,7 @@ import {RuleTester} from 'oxlint/plugins-dev';
 
 import {describe, it} from 'node:test';
 
-import noSingleLineJsdoc from '../src/oxlint/no-single-line-jsdoc.mjs';
+import noSingleLineJsdoc from '../src/oxlint/no-single-line-jsdoc.ts';
 
 RuleTester.describe = describe;
 RuleTester.it = it;

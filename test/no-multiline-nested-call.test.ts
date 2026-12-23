@@ -2,7 +2,7 @@ import {RuleTester} from 'oxlint/plugins-dev';
 
 import {describe, it} from 'node:test';
 
-import plugin from '../src/oxlint/plugin.mjs';
+import plugin from '../src/oxlint/plugin.ts';
 
 RuleTester.describe = describe;
 RuleTester.it = it;
